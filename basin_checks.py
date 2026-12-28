@@ -25,14 +25,14 @@ def extract():
             if a==value:found.append((i,target,label,a,correct))
     return found
 
-def run():
+def run(matrices=M,namespace="BasinChecks"):
     matches=extract()
     # Enable only prewritten operations. Never execute text from the agent.
     enabled={"det"}|{x[1] for x in matches}
     if {"null","smith"}<=enabled:enabled.add("sum")
-    src=[PRELUDE.replace("ChatChecks","BasinChecks")]
+    src=[PRELUDE.replace("ChatChecks",namespace)]
     with Client() as c:
-        for i,m in enumerate(M):
+        for i,m in enumerate(matrices):
             op=("smith","null","sum","det")[i%4]
             assert op in enabled
             r=execute(c,"CALL math_rank "+json.dumps({"matrix":m}))
@@ -47,10 +47,15 @@ def run():
                 if op=="sum":
                     goal+=" ∧ "+rank_check([row+[0] for row in m],y-s)+f" ∧ {s} + {y-s} = {y}"
             src.append(f"theorem item{i} : {goal} := by decide\n#print axioms item{i}\n")
-    src="\n".join(src)+"\nend BasinChecks\n"
+    src="\n".join(src)+"\nend "+namespace+"\n"
     result=check_source(src)
     if not result["checked"] or result["log"].count("does not depend on any axioms")!=16:
         raise ValueError(result["log"])
-    (ROOT/"BasinChecks.lean").write_text(src,encoding="utf8")
+    (ROOT/(namespace+".lean")).write_text(src,encoding="utf8")
     print(matches, sorted(enabled), "16 checks passed")
-if __name__=="__main__":run()
+if __name__=="__main__":
+    import sys
+    if "--escape" in sys.argv:
+        from escape import M as fresh
+        run(fresh,"EscapeChecks")
+    else:run()

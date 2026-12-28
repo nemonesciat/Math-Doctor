@@ -13,6 +13,7 @@ def main():
     mode.add_argument("--chat",action="store_true")
     mode.add_argument("--retry-format",action="store_true")
     mode.add_argument("--basins",action="store_true")
+    mode.add_argument("--escape",type=int,choices=[-1,0,1])
     mode.add_argument("--geometry",action="store_true")
     mode.add_argument("--pulse",type=int,choices=[-1,0,1])
     mode.add_argument("--transfer",action="store_true")
@@ -36,7 +37,10 @@ def main():
             return json.loads(reply.read())
         finally:
             conn.close()
-    if args.geometry or args.pulse is not None:
+    if args.escape is not None:
+        import escape
+        escape.run(req,args.output,args.escape)
+    elif args.geometry or args.pulse is not None:
         from pathlib import Path
         source=Path(__file__).with_name("basins.jsonl")
         if args.geometry:

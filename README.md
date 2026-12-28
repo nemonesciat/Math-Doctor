@@ -45,4 +45,4 @@ The tool returns `{"x": 0}` as a witness. One counterexample disproves the claim
 
 ## Research
 
-[Error recovery](BASINS.md) · [Qwen experiments](TRANSFER-RESULTS.md) · [Verification budgets](SELECTIVE-RESULTS.md) · [Preservation proofs](PRESERVATION.md)
+[Activation steering](ESCAPE.md) · [Error recovery](BASINS.md) · [Qwen experiments](TRANSFER-RESULTS.md) · [Verification budgets](SELECTIVE-RESULTS.md) · [Preservation proofs](PRESERVATION.md)
