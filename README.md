@@ -1,6 +1,6 @@
 # Math Doctor
 
-[Selective verification results](TRIAGE-RESULTS.md) · [Preserving correct answers](PRESERVATION.md) · [Release checklist](RELEASE.md)
+[Checking under a budget](SELECTIVE-RESULTS.md) · [Self-review trial](TRIAGE-RESULTS.md) · [Preservation](PRESERVATION.md) · [Release checklist](RELEASE.md)
 
 **Find a counterexample. Repair the assumptions. Check the repaired claim.**
 
@@ -71,6 +71,12 @@ On Windows the interpreter is under .venv/Scripts/python.exe. The host can trans
 
 
 Use the pinned Lean 4.24.0 executable on PATH for proof checks. Run `python -m unittest`, `python certify.py`, `python score.py` and `python score_reversal.py` from the repository root. Run tests with assertions enabled. The recorded trials can be scored without Qwen.
+
+## When the agent might be wrong
+
+Bind the original inputs in the host. Let the model decide whether to request verification. Use [math_review](PRESERVATION.md) to evaluate a proposed edit on the supported quantities. If the task changes, request a new check. A retained draft can still be wrong. See [the coverage theorem](Coverage.lean) for the assumptions needed when accumulating verified answers.
+
+[Contributing](CONTRIBUTING.md) · [Source inventory](PROVENANCE.md)
 
 ## Provenance and release status
 

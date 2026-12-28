@@ -21,14 +21,24 @@ jobs:
       - run: python score_chat.py --verify
       - run: python score_adapter.py
       - run: python score_triage.py --examples --verify
+      - run: python score_selective.py --verify
+      - run: python score_selective.py --constrained
   proofs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y elan
       - run: elan default leanprover/lean4:v4.24.0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r requirements.txt "setuptools>=68" wheel build "mcp==1.30.0"
       - run: python3 certify.py
       - run: python3 certify_chat.py
       - run: python3 certify_triage.py
       - run: lean Preservation.lean
+      - run: lean Coverage.lean
+      - run: python build_preview.py
+      - run: python -m pip install dist/*.whl
+      - run: python -I sdk_check.py
       - run: git diff --exit-code -- Pilot.lean ChatChecks.lean TriageChecks.lean

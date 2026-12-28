@@ -12,6 +12,8 @@ def main():
     mode.add_argument("--reversal",action="store_true")
     mode.add_argument("--chat",action="store_true")
     mode.add_argument("--retry-format",action="store_true")
+    mode.add_argument("--selective",action="store_true")
+    mode.add_argument("--constrained",action="store_true")
     mode.add_argument("--triage",action="store_true")
     mode.add_argument("--examples",action="store_true")
     args=parser.parse_args()
@@ -28,7 +30,10 @@ def main():
             return json.loads(reply.read())
         finally:
             conn.close()
-    if args.examples:
+    if args.selective or args.constrained:
+        import selective
+        selective.run(req,args.output,args.constrained)
+    elif args.examples:
         import examples_trial
         examples_trial.run(req,args.output)
     elif args.triage:
