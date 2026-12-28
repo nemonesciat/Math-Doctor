@@ -14,6 +14,7 @@ def build():
     out.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         root=Path(tmp)
+        shutil.copyfile(ROOT/"LICENSE",root/"LICENSE")
         package=root/"math_doctor"
         package.mkdir()
         for f in RUNTIME:
@@ -21,16 +22,16 @@ def build():
         (package/"__init__.py").write_text("",encoding="utf8")
         (root/"pyproject.toml").write_text("""
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "math-doctor-mcp"
-version = "0.1.0a2"
+version = "0.1.0a3"
 description = "Local counterexamples, hypothesis checks and restricted Lean verification for mathematical agents"
 requires-python = ">=3.11"
 dependencies = ["sympy==1.13.3"]
-classifiers = ["Private :: Do Not Upload"]
+license = "MIT"
 
 [project.scripts]
 math-doctor = "math_doctor.server:main"
@@ -46,6 +47,8 @@ math_doctor = ["tools.json"]
         expected={"math_doctor/"+f for f in (*RUNTIME,"__init__.py")}
         with zipfile.ZipFile(wheel) as z:
             files={n for n in z.namelist() if ".dist-info/" not in n}
+            if not any(n.endswith("/LICENSE") and z.read(n).splitlines()==(ROOT/"LICENSE").read_bytes().splitlines() for n in z.namelist()):
+                raise ValueError("MIT license missing from wheel")
             if files!=expected:
                 raise ValueError(files^expected)
         shutil.copyfile(wheel,out/wheel.name)

@@ -42,7 +42,7 @@ def rpc(q):
     elif m == "initialize":
         v = p.get("protocolVersion")
         r["result"] = dict(protocolVersion=v if v in VERSIONS else VERSIONS[-1],
-                           serverInfo=dict(name="math-doctor", version="0.1.0a2"),
+                           serverInfo=dict(name="math-doctor", version="0.1.0a3"),
                            capabilities=dict(tools=dict(listChanged=False)))
     elif m == "ping":
         r["result"] = {}

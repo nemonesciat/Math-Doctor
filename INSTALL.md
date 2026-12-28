@@ -1,15 +1,15 @@
-# Install the private preview
+# Install the developer preview
 
-The source checkout supports direct stdio use. The private wheel is for testing installation away from the checkout. No public package registration is implied.
+The source checkout supports direct stdio use. The preview wheel is for testing installation away from the checkout. No public package registration is implied.
 
 ## Build
 
 Use Python 3.13 in a clean virtual environment. From the source root run
 
 ```sh
-python -m pip install "setuptools>=68" wheel build
+python -m pip install "setuptools>=77" wheel build
 python build_preview.py
-python -m pip install dist/math_doctor_mcp-0.1.0a2-py3-none-any.whl
+python -m pip install dist/math_doctor_mcp-0.1.0a3-py3-none-any.whl
 ```
 
 The builder copies eight named runtime files plus an empty initializer into a temporary build tree. It checks the wheel file list before copying the artifact to dist. Record the artifact hash when distributing a build. The archive excludes trial logs, model weights, tokens, local configuration, Git history and the experimental chat agent.

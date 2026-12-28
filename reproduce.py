@@ -12,6 +12,9 @@ def main():
     mode.add_argument("--reversal",action="store_true")
     mode.add_argument("--chat",action="store_true")
     mode.add_argument("--retry-format",action="store_true")
+    mode.add_argument("--transfer",action="store_true")
+    mode.add_argument("--menu-only",action="store_true")
+    mode.add_argument("--length-control",action="store_true")
     mode.add_argument("--selective",action="store_true")
     mode.add_argument("--constrained",action="store_true")
     mode.add_argument("--triage",action="store_true")
@@ -30,7 +33,13 @@ def main():
             return json.loads(reply.read())
         finally:
             conn.close()
-    if args.selective or args.constrained:
+    if args.length_control:
+        import length_control
+        length_control.trial(req,args.output)
+    elif args.transfer or args.menu_only:
+        import transfer
+        transfer.run(req,args.output,args.menu_only)
+    elif args.selective or args.constrained:
         import selective
         selective.run(req,args.output,args.constrained)
     elif args.examples:

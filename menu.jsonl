@@ -1,0 +1,24 @@
+{"i": 8, "q": "Largest positive Smith invariant factor over Z of [[4, 8], [12, 4]]?", "arms": {"program": {"text": "A", "prompt": 91, "completion": 2, "seconds": 1.7647979999892414}}}
+{"i": 11, "q": "Signed determinant of [[3, 5], [4, 2]]?", "arms": {"program": {"text": "C", "prompt": 85, "completion": 2, "seconds": 0.7529521000105888}}}
+{"i": 12, "q": "Largest positive Smith invariant factor over Z of [[9, 3], [6, 9]]?", "arms": {"program": {"text": "C", "prompt": 90, "completion": 2, "seconds": 0.7525757998228073}}}
+{"i": 10, "q": "Add the largest positive Smith invariant over Z of [[4, 2], [2, 8]] to the dimension of the right kernel over Q of that same matrix with one extra zero column appended.", "arms": {"program": {"text": "C", "prompt": 110, "completion": 2, "seconds": 0.7380272001028061}}}
+{"i": 22, "q": "Add the largest positive Smith invariant over Z of [[8, 4], [4, 16]] to the dimension of the right kernel over Q of that same matrix with one extra zero column appended.", "arms": {"program": {"text": "D", "prompt": 111, "completion": 2, "seconds": 0.6720261999871582}}}
+{"i": 13, "q": "Dimension of the right kernel over Q of [[2, 2, 2, 2], [1, 1, 1, 1]]?", "arms": {"program": {"text": "C", "prompt": 102, "completion": 2, "seconds": 0.7109769999515265}}}
+{"i": 0, "q": "Largest positive Smith invariant factor over Z of [[2, 0], [0, 14]]?", "arms": {"program": {"text": "D", "prompt": 91, "completion": 2, "seconds": 0.7006664001382887}}}
+{"i": 17, "q": "Dimension of the right kernel over Q of [[1, 2, 1], [2, 4, 2], [0, 1, 0]]?", "arms": {"program": {"text": "B", "prompt": 105, "completion": 2, "seconds": 0.793240400031209}}}
+{"i": 7, "q": "Signed determinant of [[4, 6], [2, 3]]?", "arms": {"program": {"text": "C", "prompt": 85, "completion": 2, "seconds": 0.7594518999103457}}}
+{"i": 4, "q": "Largest positive Smith invariant factor over Z of [[10, 5], [5, 10]]?", "arms": {"program": {"text": "C", "prompt": 92, "completion": 2, "seconds": 0.6698075998574495}}}
+{"i": 3, "q": "Signed determinant of [[2, 3], [5, 7]]?", "arms": {"program": {"text": "B", "prompt": 85, "completion": 2, "seconds": 0.7125969000626355}}}
+{"i": 19, "q": "Signed determinant of [[1, 2], [3, 9]]?", "arms": {"program": {"text": "B", "prompt": 85, "completion": 2, "seconds": 0.7892974000424147}}}
+{"i": 23, "q": "Signed determinant of [[7, 3], [2, 5]]?", "arms": {"program": {"text": "D", "prompt": 85, "completion": 2, "seconds": 0.7301520998589694}}}
+{"i": 18, "q": "Add the largest positive Smith invariant over Z of [[6, 3], [9, 6]] to the dimension of the right kernel over Q of that same matrix with one extra zero column appended.", "arms": {"program": {"text": "D", "prompt": 110, "completion": 2, "seconds": 0.8075015000067651}}}
+{"i": 15, "q": "Signed determinant of [[12, 11], [9, 8]]?", "arms": {"program": {"text": "C", "prompt": 87, "completion": 2, "seconds": 0.7210387999657542}}}
+{"i": 16, "q": "Largest positive Smith invariant factor over Z of [[12, 6], [6, 18]]?", "arms": {"program": {"text": "D", "prompt": 92, "completion": 2, "seconds": 0.6897499000187963}}}
+{"i": 6, "q": "Add the largest positive Smith invariant over Z of [[2, 6], [4, 2]] to the dimension of the right kernel over Q of that same matrix with one extra zero column appended.", "arms": {"program": {"text": "A", "prompt": 110, "completion": 2, "seconds": 0.7731674001552165}}}
+{"i": 5, "q": "Dimension of the right kernel over Q of [[1, 2, 4], [3, 6, 12]]?", "arms": {"program": {"text": "A", "prompt": 97, "completion": 2, "seconds": 0.753482999978587}}}
+{"i": 14, "q": "Add the largest positive Smith invariant over Z of [[10, 5], [5, 15]] to the dimension of the right kernel over Q of that same matrix with one extra zero column appended.", "arms": {"program": {"text": "C", "prompt": 112, "completion": 2, "seconds": 0.8004709000233561}}}
+{"i": 9, "q": "Dimension of the right kernel over Q of [[2, 0, 1, 0], [0, 1, 2, 1]]?", "arms": {"program": {"text": "D", "prompt": 102, "completion": 2, "seconds": 0.7517144999001175}}}
+{"i": 2, "q": "Add the largest positive Smith invariant over Z of [[3, 0], [0, 15]] to the dimension of the right kernel over Q of that same matrix with one extra zero column appended.", "arms": {"program": {"text": "C", "prompt": 111, "completion": 2, "seconds": 0.6984778000041842}}}
+{"i": 20, "q": "Largest positive Smith invariant factor over Z of [[8, 16], [4, 12]]?", "arms": {"program": {"text": "C", "prompt": 92, "completion": 2, "seconds": 0.7122159001883119}}}
+{"i": 21, "q": "Dimension of the right kernel over Q of [[1, 0, 0], [0, 2, 0], [0, 0, 2]]?", "arms": {"program": {"text": "D", "prompt": 105, "completion": 2, "seconds": 0.7304101998452097}}}
+{"i": 1, "q": "Dimension of the right kernel over Q of [[1, 1, 0], [0, 1, 1]]?", "arms": {"program": {"text": "C", "prompt": 96, "completion": 2, "seconds": 0.6990625001490116}}}

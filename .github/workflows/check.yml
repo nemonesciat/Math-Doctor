@@ -23,6 +23,9 @@ jobs:
       - run: python score_triage.py --examples --verify
       - run: python score_selective.py --verify
       - run: python score_selective.py --constrained
+      - run: python score_transfer.py --verify
+      - run: python score_transfer.py --menu-only
+      - run: python score_transfer.py --length-control
   proofs:
     runs-on: ubuntu-latest
     steps:
@@ -32,13 +35,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - run: python -m pip install -r requirements.txt "setuptools>=68" wheel build "mcp==1.30.0"
+      - run: python -m pip install -r requirements.txt "setuptools>=77" wheel build "mcp==1.30.0"
       - run: python3 certify.py
       - run: python3 certify_chat.py
       - run: python3 certify_triage.py
+      - run: python3 certify_transfer.py
       - run: lean Preservation.lean
       - run: lean Coverage.lean
       - run: python build_preview.py
       - run: python -m pip install dist/*.whl
       - run: python -I sdk_check.py
-      - run: git diff --exit-code -- Pilot.lean ChatChecks.lean TriageChecks.lean
+      - run: git diff --exit-code -- Pilot.lean ChatChecks.lean TriageChecks.lean TransferChecks.lean
