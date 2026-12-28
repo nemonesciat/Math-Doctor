@@ -8,7 +8,10 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--port",type=int,required=True)
     parser.add_argument("--output",required=True)
-    parser.add_argument("--reversal",action="store_true")
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument("--reversal",action="store_true")
+    mode.add_argument("--chat",action="store_true")
+    mode.add_argument("--retry-format",action="store_true")
     args=parser.parse_args()
     def req(route,data):
         conn=HTTPConnection("127.0.0.1",args.port,timeout=120)
@@ -23,7 +26,13 @@ def main():
             return json.loads(reply.read())
         finally:
             conn.close()
-    if args.reversal:
+    if args.chat:
+        import conversation
+        conversation.run(req,args.output)
+    elif args.retry_format:
+        import retry_format
+        retry_format.rerun(req,args.output)
+    elif args.reversal:
         import reversal
         reversal.run(req,args.output)
     else:

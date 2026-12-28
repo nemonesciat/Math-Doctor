@@ -61,8 +61,18 @@ def rpc(q):
     return r
 
 
-if __name__ == "__main__":
-    for line in sys.stdin.buffer:
+def main():
+    stream=sys.stdin.buffer
+    while True:
+        line=stream.readline(65537)
+        if not line:
+            break
+        if len(line)>65536:
+            while line and not line.endswith(b"\n"):
+                line=stream.readline(65537)
+            print(json.dumps({"jsonrpc":"2.0","id":None,
+                "error":{"code":-32600,"message":"Request exceeds 64 KiB"}}),flush=True)
+            continue
         try:
             result = rpc(json.loads(line))
         except (ValueError, RecursionError):
@@ -70,3 +80,7 @@ if __name__ == "__main__":
                       "error": {"code": -32600, "message": "Invalid request"}}
         if result is not None:
             print(json.dumps(result), flush=True)
+
+
+if __name__ == "__main__":
+    main()

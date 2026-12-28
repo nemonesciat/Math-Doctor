@@ -2,9 +2,15 @@
 
 **Find a counterexample. Repair the assumptions. Check the repaired claim.**
 
-An experimental local MCP server for mathematical agents. Runs without a model, a research database, TensorScript or Tensor Space. All eight tools are read-only with respect to the user's project. Lean uses temporary files. Development name, pre-release 0.1.
+A local MCP server for checking mathematical claims. It runs without a model, a research database, TensorScript or Tensor Space. All eight tools leave the user's project unchanged. Lean uses temporary files. This is a private preview.
 
 [Evidence and results](RESULTS.md) · [Protocol](PROTOCOL.md) · [Input schemas](tools.json) · [Safety limits](SECURITY.md)
+
+## What has been tested?
+
+[Conversational Qwen trial](CHAT-RESULTS.md) · [Forced-choice pilots](RESULTS.md) · [Install and verify the private wheel](INSTALL.md)
+
+Tool accuracy, successful calls and improved answers are different measurements. The benchmark reports them separately. Use the tools to inspect evidence before relying on a model's explanation.
 
 ## A first diagnosis
 
