@@ -1,0 +1,33 @@
+"""Rerun against an isolated local llama.cpp server. No model bundled."""
+import argparse
+from http.client import HTTPConnection
+import json, os
+from benchmark import run
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--port",type=int,required=True)
+    parser.add_argument("--output",required=True)
+    parser.add_argument("--reversal",action="store_true")
+    args=parser.parse_args()
+    def req(route,data):
+        conn=HTTPConnection("127.0.0.1",args.port,timeout=120)
+        headers={"Content-Type":"application/json"}
+        if os.getenv("LLAMA_API_KEY"):
+            headers["Authorization"]="Bearer "+os.environ["LLAMA_API_KEY"]
+        try:
+            conn.request("POST","/"+route,body=json.dumps(data),headers=headers)
+            reply=conn.getresponse()
+            if reply.status!=200:
+                raise RuntimeError(f"Local inference failed: {reply.status}")
+            return json.loads(reply.read())
+        finally:
+            conn.close()
+    if args.reversal:
+        import reversal
+        reversal.run(req,args.output)
+    else:
+        run(req,args.output)
+
+if __name__=="__main__":
+    main()

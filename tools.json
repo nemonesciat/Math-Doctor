@@ -1,0 +1,304 @@
+[
+  {
+    "name": "math_audit",
+    "description": "Before asserting a theorem, audit one quantified claim. Give domain, assumptions, maps and proof or source. For integer predicates give left, right and domains to search both directions as needed. Matrix probes test fixed statements only. Never certifies prose.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "claim": {
+          "type": "string"
+        },
+        "relation": {
+          "type": "string",
+          "enum": [
+            "analogy",
+            "implication",
+            "equivalence",
+            "identity"
+          ]
+        },
+        "domain": {
+          "type": "string"
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Use executable comparisons for integer searches. Use [] for none."
+        },
+        "maps": {
+          "type": "string"
+        },
+        "proof": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "probe": {
+          "type": "string",
+          "enum": [
+            "determinant_index",
+            "determinant_smith"
+          ]
+        },
+        "left": {
+          "type": "string",
+          "description": "Integer predicate or identity expression"
+        },
+        "right": {
+          "type": "string",
+          "description": "Integer predicate or identity expression"
+        },
+        "domains": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      },
+      "required": [
+        "claim",
+        "relation"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "math_counterexample",
+    "description": "Find a small integer witness. Use Python comparisons == != <=, and/or/not, + - * / % **. Inclusive domains e.g. {\"x\":[-3,3]}. Finite search only, up to 50000 tuples.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "claim": {
+          "type": "string"
+        },
+        "domains": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "claim",
+        "domains"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "math_symbolic",
+    "description": "Exact rational functions. Use + - * / ** and integer literals. equal needs rhs. diff needs variable. Check original denominators.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "equal",
+            "factor",
+            "expand",
+            "cancel",
+            "simplify",
+            "diff"
+          ]
+        },
+        "expression": {
+          "type": "string"
+        },
+        "rhs": {
+          "type": "string"
+        },
+        "variable": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "expression"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "math_rank",
+    "description": "Exact rank, nullspaces and RREF over Q, Smith factors for integer matrices. Rows of integers or fraction strings, up to 12 by 12.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "matrix": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "required": [
+        "matrix"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "math_threshold",
+    "description": "Find the smallest nonempty x >= k guard for claim over an inclusive integer interval of at most 5000 points. Give a Python comparison using x.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "claim": {
+          "type": "string"
+        },
+        "lower": {
+          "type": "integer"
+        },
+        "upper": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "claim",
+        "lower",
+        "upper"
+      ]
+    }
+  },
+  {
+    "name": "math_guards",
+    "description": "Find minimal subsets of up to six candidate assumptions for an integer predicate. Up to 750 tuples. Mention all variables in the claim.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "claim": {
+          "type": "string"
+        },
+        "domains": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "candidates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "claim",
+        "domains",
+        "candidates"
+      ]
+    }
+  },
+  {
+    "name": "math_lean",
+    "description": "Check a Python integer comparison in x for x >= cutoff. Optional upper restricts to at most 64 consecutive integers. No user code. Requires Lean. Failure leaves the claim open.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "claim": {
+          "type": "string"
+        },
+        "cutoff": {
+          "type": "integer"
+        },
+        "upper": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "claim",
+        "cutoff"
+      ]
+    }
+  },
+  {
+    "name": "math_trace",
+    "description": "Propagate declared proof status. Derived nodes need alternative routes, each a list of jointly required IDs. Leaves have empty routes.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "supported",
+                  "open",
+                  "refuted",
+                  "derived"
+                ]
+              },
+              "routes": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "status",
+              "routes"
+            ]
+          }
+        },
+        "goal": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "steps",
+        "goal"
+      ]
+    }
+  }
+]

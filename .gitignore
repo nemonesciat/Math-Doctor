@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+*.log
+*.gguf
+.env
+rerun*.jsonl
+dist/
+*.olean
