@@ -12,6 +12,9 @@ def main():
     mode.add_argument("--reversal",action="store_true")
     mode.add_argument("--chat",action="store_true")
     mode.add_argument("--retry-format",action="store_true")
+    mode.add_argument("--basins",action="store_true")
+    mode.add_argument("--geometry",action="store_true")
+    mode.add_argument("--pulse",type=int,choices=[-1,0,1])
     mode.add_argument("--transfer",action="store_true")
     mode.add_argument("--menu-only",action="store_true")
     mode.add_argument("--length-control",action="store_true")
@@ -33,7 +36,23 @@ def main():
             return json.loads(reply.read())
         finally:
             conn.close()
-    if args.length_control:
+    if args.geometry or args.pulse is not None:
+        from pathlib import Path
+        source=Path(__file__).with_name("basins.jsonl")
+        if args.geometry:
+            import tempfile,basin_geometry
+            with tempfile.TemporaryDirectory() as tmp:
+                basin_geometry.measure(req,source,Path(tmp))
+                with open(args.output,"x",encoding="utf8") as f:
+                    for p in sorted(Path(tmp).glob("g*.json")):
+                        f.write(p.read_text(encoding="utf8")+"\n")
+        else:
+            import pulse
+            pulse.sample(req,source,args.output,args.pulse)
+    elif args.basins:
+        import basins
+        basins.sample(req,args.output)
+    elif args.length_control:
         import length_control
         length_control.trial(req,args.output)
     elif args.transfer or args.menu_only:
