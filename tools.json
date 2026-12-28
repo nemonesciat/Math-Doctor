@@ -300,5 +300,52 @@
         "goal"
       ]
     }
+  },
+  {
+    "name": "math_review",
+    "description": "Accept an integer edit only after matching the original inputs and recomputing the requested determinant, largest nonzero Smith factor or threshold. The host must supply trusted original and quantity. A retained answer can be unverified.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "quantity": {
+          "type": "string",
+          "enum": [
+            "det",
+            "smith",
+            "threshold"
+          ]
+        },
+        "original": {
+          "type": "object",
+          "description": "Trusted original tool inputs. Matrix object, or claim with lower and upper."
+        },
+        "draft": {
+          "type": "integer"
+        },
+        "proposal": {
+          "type": "integer"
+        },
+        "tool": {
+          "type": "string",
+          "enum": [
+            "math_rank",
+            "math_threshold"
+          ]
+        },
+        "arguments": {
+          "type": "object",
+          "description": "Actual parameters of the proposed check."
+        }
+      },
+      "required": [
+        "quantity",
+        "original",
+        "draft",
+        "proposal",
+        "tool",
+        "arguments"
+      ],
+      "additionalProperties": false
+    }
   }
 ]

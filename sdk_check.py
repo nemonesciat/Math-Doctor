@@ -19,7 +19,7 @@ async def check():
                 info=await s.initialize()
                 assert info.serverInfo.name=="math-doctor"
                 tools=(await s.list_tools()).tools
-                assert len(tools)==8 and len({t.name for t in tools})==8
+                assert len(tools)==9 and len({t.name for t in tools})==9
                 async def call(name, **kw):
                     r=await s.call_tool("math_"+name,kw)
                     if r.isError:
@@ -34,8 +34,11 @@ async def check():
                 assert (await call("guards",claim="x>0",domains={"x":[0,2]},candidates=["x!=0"]))["minimal_sets"]
                 assert (await call("lean",claim="x+1>0",cutoff=0))["checked"]
                 assert (await s.call_tool("math_rank",{"matrix":[[1],[1,2]]})).isError
+                inputs={"claim":"x>2","lower":0,"upper":4}
+                assert (await call("review",quantity="threshold",original=inputs,draft=2,proposal=3,
+                                   tool="math_threshold",arguments=inputs))["verified"]
                 await s.send_ping()
-                print("Installed MCP wheel passed eight calls, malformed matrix and ping.")
+                print("Installed MCP wheel passed nine calls, malformed matrix and ping.")
 
 if __name__=="__main__":
     asyncio.run(check())

@@ -20,6 +20,7 @@ jobs:
       - run: python score_reversal.py
       - run: python score_chat.py --verify
       - run: python score_adapter.py
+      - run: python score_triage.py --examples --verify
   proofs:
     runs-on: ubuntu-latest
     steps:
@@ -28,4 +29,6 @@ jobs:
       - run: elan default leanprover/lean4:v4.24.0
       - run: python3 certify.py
       - run: python3 certify_chat.py
-      - run: git diff --exit-code -- Pilot.lean ChatChecks.lean
+      - run: python3 certify_triage.py
+      - run: lean Preservation.lean
+      - run: git diff --exit-code -- Pilot.lean ChatChecks.lean TriageChecks.lean

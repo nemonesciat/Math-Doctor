@@ -7,7 +7,7 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parent
-RUNTIME = ("server.py","exact.py","reason.py","audit.py","diagnose.py","verify.py","tools.json")
+RUNTIME = ("server.py","exact.py","reason.py","audit.py","diagnose.py","verify.py","review.py","tools.json")
 
 def build():
     out=ROOT/"dist"
@@ -26,7 +26,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "math-doctor-mcp"
-version = "0.1.0a1"
+version = "0.1.0a2"
 description = "Local counterexamples, hypothesis checks and restricted Lean verification for mathematical agents"
 requires-python = ">=3.11"
 dependencies = ["sympy==1.13.3"]

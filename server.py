@@ -19,7 +19,7 @@ def call(name, args):
     payload = json.dumps([name, args], allow_nan=False).encode()
     if len(payload) > 16000:
         raise ValueError("Reduce input size")
-    proc = subprocess.run([sys.executable, "-I", str(ROOT / "exact.py")],
+    proc = subprocess.run([sys.executable, "-I", str(ROOT / ("review.py" if name=="math_review" else "exact.py"))],
                           input=payload, capture_output=True, timeout=20 if name=="math_lean" else 10,
                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     if not proc.stdout:
@@ -42,7 +42,7 @@ def rpc(q):
     elif m == "initialize":
         v = p.get("protocolVersion")
         r["result"] = dict(protocolVersion=v if v in VERSIONS else VERSIONS[-1],
-                           serverInfo=dict(name="math-doctor", version="0.1.0-preview"),
+                           serverInfo=dict(name="math-doctor", version="0.1.0a2"),
                            capabilities=dict(tools=dict(listChanged=False)))
     elif m == "ping":
         r["result"] = {}

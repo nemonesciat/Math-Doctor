@@ -1,10 +1,10 @@
-# Math Doctor · 0.1.0 preview
+# Math Doctor · 0.1.0a2 preview
 
 Proposed standalone repository: `nemonesciat/Math-Doctor`. Local release candidate for review. The MCP transport is stdio. No public endpoint or automatic updater.
 
 ## Verified locally on Windows
 
-An isolated Python 3.13 installation of the private wheel passed discovery, eight successful tool calls, malformed input rejection and a final ping with the official Python MCP SDK 1.30.0. The SDK test is separate from the chat trial. The wheel excludes all experiments and carries the Private :: Do Not Upload classifier. See [installation and replay](INSTALL.md).
+An isolated Python 3.13 installation of the private wheel passed discovery, nine successful tool calls, malformed input rejection and a final ping with the official Python MCP SDK 1.30.0. The SDK test is separate from the chat trial. The wheel excludes all experiments and carries the Private :: Do Not Upload classifier. See [installation and replay](INSTALL.md).
 
 ## Review checklist
 
@@ -15,4 +15,4 @@ An isolated Python 3.13 installation of the private wheel passed discovery, eigh
 - Keep claims narrow. The pilot demonstrates a functioning checker and a failure of assisted forced-choice inference.
 - After maintainer approval, activate the chosen license, create the repository and push main. Check CI before tagging a preview.
 
-The earlier Math Core snapshot remains independent. The eight public-facing names use the math_ prefix to avoid collisions with ATG-Prover.
+The earlier Math Core snapshot remains independent. The nine public-facing names use the math_ prefix to avoid collisions with ATG-Prover.

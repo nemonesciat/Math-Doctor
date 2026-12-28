@@ -12,6 +12,8 @@ def main():
     mode.add_argument("--reversal",action="store_true")
     mode.add_argument("--chat",action="store_true")
     mode.add_argument("--retry-format",action="store_true")
+    mode.add_argument("--triage",action="store_true")
+    mode.add_argument("--examples",action="store_true")
     args=parser.parse_args()
     def req(route,data):
         conn=HTTPConnection("127.0.0.1",args.port,timeout=120)
@@ -26,7 +28,13 @@ def main():
             return json.loads(reply.read())
         finally:
             conn.close()
-    if args.chat:
+    if args.examples:
+        import examples_trial
+        examples_trial.run(req,args.output)
+    elif args.triage:
+        import triage
+        triage.run(req,args.output)
+    elif args.chat:
         import conversation
         conversation.run(req,args.output)
     elif args.retry_format:

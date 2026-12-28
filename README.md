@@ -1,8 +1,10 @@
 # Math Doctor
 
+[Selective verification results](TRIAGE-RESULTS.md) · [Preserving correct answers](PRESERVATION.md) · [Release checklist](RELEASE.md)
+
 **Find a counterexample. Repair the assumptions. Check the repaired claim.**
 
-A local MCP server for checking mathematical claims. It runs without a model, a research database, TensorScript or Tensor Space. All eight tools leave the user's project unchanged. Lean uses temporary files. This is a private preview.
+A local MCP server for checking mathematical claims. It runs without a model, a research database, TensorScript or Tensor Space. All nine tools leave the user's project unchanged. Lean uses temporary files. This is a private preview.
 
 [Evidence and results](RESULTS.md) · [Protocol](PROTOCOL.md) · [Input schemas](tools.json) · [Safety limits](SECURITY.md)
 
@@ -22,7 +24,7 @@ Suppose a model says that a product of two nonzero integers is positive. Try thi
 
 The scan finds two minimal pairs of assumptions. Both positive works, and both negative works. It rejects the contradictory pair x>0 and x<0 as vacuous. The search covers just 25 integer pairs. A proof for all integers still needs the sign laws.
 
-## Eight operations
+## Nine operations
 
 | Tool | Mechanism | Evidence |
 | --- | --- | --- |
@@ -32,6 +34,7 @@ The scan finds two minimal pairs of assumptions. Both positive works, and both n
 | math_threshold | Last false or undefined point | Weakest nonempty lower cutoff in an interval, when one exists |
 | math_symbolic | SymPy rational arithmetic | Identity on the common domain with exclusions |
 | math_rank | Rational row reduction and integer Smith form | Matrix invariants |
+| math_review | Match the original inputs and recompute a proposed correction | Accepted edit or retained draft with verification status |
 | math_trace | Alternative proof routes and jointly required premises | Dependency status under declared evidence |
 | math_lean | Restricted integer expressions translated to Lean 4 | Generated statement, compiler result and axiom report |
 

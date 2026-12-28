@@ -7,7 +7,7 @@ import sys
 import tempfile
 
 with tempfile.TemporaryDirectory() as tmp:
-    for f in ("server.py", "tools.json", "audit.py", "exact.py", "diagnose.py", "reason.py", "verify.py"):
+    for f in ("server.py", "tools.json", "audit.py", "exact.py", "diagnose.py", "reason.py", "verify.py", "review.py"):
         shutil.copy(Path(__file__).with_name(f), tmp)
     requests = []
     def send(method, **params):
@@ -36,12 +36,14 @@ with tempfile.TemporaryDirectory() as tmp:
     call("lean",claim="2*x+1>6",cutoff=3)
     call("lean",claim="x>0",cutoff=0,upper=3)
     call("lean",claim="x==x; sorry",cutoff=1)
+    orig={"matrix":[[3,8],[2,5]]}
+    call("review",quantity="det",original=orig,draft=1,proposal=-1,tool="math_rank",arguments=orig)
     inp = "".join(json.dumps(q)+"\n" for q in requests)
     proc = subprocess.run([sys.executable,"-I","server.py"],cwd=tmp,input=inp,
                           text=True,capture_output=True,check=True,timeout=60)
     out = [json.loads(line) for line in proc.stdout.splitlines()]
     assert [o["id"] for o in out]==list(range(len(requests)))
-    assert len(out[1]["result"]["tools"])==8
+    assert len(out[1]["result"]["tools"])==9
     def value(i):
         r=out[i]["result"]
         assert not r["isError"],r
@@ -63,4 +65,5 @@ with tempfile.TemporaryDirectory() as tmp:
     else:
         assert out[15]["result"]["isError"]
     assert out[17]["result"]["isError"]
+    assert value(18)["verified"]
     print("Math Doctor passed offline checks. Lean on PATH:", bool(shutil.which("lean")))
