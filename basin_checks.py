@@ -55,7 +55,11 @@ def run(matrices=M,namespace="BasinChecks"):
     print(matches, sorted(enabled), "16 checks passed")
 if __name__=="__main__":
     import sys
-    if "--escape" in sys.argv:
+    if "--signature" in sys.argv:
+        from signature_trial import M as fresh, matrix
+        run(fresh,"SignatureBase")
+        run([matrix(i,3) for i in range(16)],"SignatureChanged")
+    elif "--escape" in sys.argv:
         from escape import M as fresh
         run(fresh,"EscapeChecks")
     else:run()

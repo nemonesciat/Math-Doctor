@@ -29,6 +29,9 @@ jobs:
       - run: python score_basins.py
       - run: python score_pulse.py
       - run: python score_escape.py
+      - run: python score_signature.py
+      - run: python signature_geometry.py
+      - run: python score_middle.py
   proofs:
     runs-on: ubuntu-latest
     steps:
@@ -47,9 +50,11 @@ jobs:
       - run: python3 basin_checks.py --escape
       - run: python3 certify_escape.py
       - run: lean Escape.lean
+      - run: lean Signature.lean
+      - run: python3 basin_checks.py --signature
       - run: lean Preservation.lean
       - run: lean Coverage.lean
       - run: python build_preview.py
       - run: python -m pip install dist/*.whl
       - run: python -I sdk_check.py
-      - run: git diff --exit-code -- Pilot.lean ChatChecks.lean TriageChecks.lean TransferChecks.lean BasinChecks.lean EscapeChecks.lean EscapeMaps.lean
+      - run: git diff --exit-code -- Pilot.lean ChatChecks.lean TriageChecks.lean TransferChecks.lean BasinChecks.lean EscapeChecks.lean EscapeMaps.lean SignatureBase.lean SignatureChanged.lean

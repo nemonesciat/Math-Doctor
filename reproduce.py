@@ -14,6 +14,11 @@ def main():
     mode.add_argument("--retry-format",action="store_true")
     mode.add_argument("--basins",action="store_true")
     mode.add_argument("--escape",type=int,choices=[-1,0,1])
+    mode.add_argument("--signature",choices=("plain","contrast","inverse","random"))
+    mode.add_argument("--signature-middle",choices=("contrast","inverse","random","self"))
+    mode.add_argument("--self-axis",action="store_true")
+    mode.add_argument("--signature-geometry",action="store_true")
+    mode.add_argument("--signature-axis",action="store_true")
     mode.add_argument("--geometry",action="store_true")
     mode.add_argument("--pulse",type=int,choices=[-1,0,1])
     mode.add_argument("--transfer",action="store_true")
@@ -37,7 +42,23 @@ def main():
             return json.loads(reply.read())
         finally:
             conn.close()
-    if args.escape is not None:
+    if args.signature_middle:
+        import signature_trial
+        signature_trial.run(req,args.output,args.signature_middle,base_only=True)
+    elif args.signature:
+        import signature_trial
+        signature_trial.run(req,args.output,args.signature)
+    elif args.signature_geometry:
+        import signature_geometry
+        signature_geometry.measure(req,args.output)
+    elif args.self_axis:
+        import numpy as np,self_axis
+        with open(args.output,"xb") as out:np.save(out,self_axis.direction(req))
+    elif args.signature_axis:
+        import numpy as np,signature_trial
+        u=signature_trial.direction(req)
+        with open(args.output,"xb") as out:np.save(out,u)
+    elif args.escape is not None:
         import escape
         escape.run(req,args.output,args.escape)
     elif args.geometry or args.pulse is not None:
