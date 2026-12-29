@@ -32,6 +32,7 @@ jobs:
       - run: python score_signature.py
       - run: python signature_geometry.py
       - run: python score_middle.py
+      - run: python score_orbit.py
   proofs:
     runs-on: ubuntu-latest
     steps:
@@ -51,6 +52,7 @@ jobs:
       - run: python3 certify_escape.py
       - run: lean Escape.lean
       - run: lean Signature.lean
+      - run: lean Orbit.lean
       - run: python3 basin_checks.py --signature
       - run: lean Preservation.lean
       - run: lean Coverage.lean
